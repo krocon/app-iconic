@@ -3,7 +3,7 @@ members = ["core", "mcp"]
 
 [package]
 name = "app-iconic"
-version = "0.1.0"
+version = "1.0.0"
 description = "Editor for Apple .icon app icons with SVG layers (Tauri 2 + Angular)"
 authors = ["krocon"]
 license = "MIT"
