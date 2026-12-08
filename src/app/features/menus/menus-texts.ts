@@ -1,4 +1,8 @@
-import { translatable } from '../../core/i18n/i18n';
+import { translatable, Translation } from '../../core/i18n/i18n';
+import { MENUS_ES } from './menus-texts.es';
+import { MENUS_FR } from './menus-texts.fr';
+import { MENUS_PL } from './menus-texts.pl';
+import { MENUS_RU } from './menus-texts.ru';
 
 /** Texts of the menus and the dialogs around them (English = source, German beside it, 015). */
 const EN = {
@@ -110,6 +114,8 @@ const EN = {
   },
 } as const;
 
+export type MenusTranslation = Translation<typeof EN>;
+
 export const MENUS_TEXTS = translatable('menus', EN, {
   de: {
     menuBar: 'Menü',
@@ -218,4 +224,8 @@ export const MENUS_TEXTS = translatable('menus', EN, {
       help: 'Hilfe',
     },
   },
+  fr: MENUS_FR,
+  es: MENUS_ES,
+  pl: MENUS_PL,
+  ru: MENUS_RU,
 });

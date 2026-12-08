@@ -1,4 +1,8 @@
-import { translatable } from '../../core/i18n/i18n';
+import { translatable, Translation } from '../../core/i18n/i18n';
+import { INSPECTOR_TEXTS_ES } from './inspector-texts.es';
+import { INSPECTOR_TEXTS_FR } from './inspector-texts.fr';
+import { INSPECTOR_TEXTS_PL } from './inspector-texts.pl';
+import { INSPECTOR_TEXTS_RU } from './inspector-texts.ru';
 
 /** Texts of the icon inspector (design 010). English is the source, German beside it (015). */
 const EN = {
@@ -94,6 +98,8 @@ const EN = {
   noOther: 'None',
   missingAsset: 'missing',
 } as const;
+
+export type InspectorTexts = Translation<typeof EN>;
 
 export const INSPECTOR_TEXTS = translatable('inspector', EN, {
   de: {
@@ -191,4 +197,8 @@ export const INSPECTOR_TEXTS = translatable('inspector', EN, {
     noOther: 'Keine',
     missingAsset: 'fehlt',
   },
+  fr: INSPECTOR_TEXTS_FR,
+  es: INSPECTOR_TEXTS_ES,
+  pl: INSPECTOR_TEXTS_PL,
+  ru: INSPECTOR_TEXTS_RU,
 });

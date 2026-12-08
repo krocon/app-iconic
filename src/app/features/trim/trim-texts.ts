@@ -20,4 +20,40 @@ export const TRIM_TEXTS = translatable('trim', EN, {
     escEnds: 'Esc beendet',
     nothing: 'In dieser Richtung liegt nichts, bis wohin verlängert werden kann.',
   },
+  fr: {
+    hints: {
+      trim: 'Rogner : cliquer sur (ou glisser à travers) le segment de ligne ou de courbe à couper',
+      extend:
+        'Prolonger : cliquer près de l’extrémité d’une ligne ou d’un arc pour l’allonger jusqu’au bord suivant',
+    },
+    escEnds: 'Échap termine',
+    nothing: 'Rien vers quoi prolonger dans cette direction.',
+  },
+  es: {
+    hints: {
+      trim: 'Recortar: haz clic (o arrastra) sobre el tramo de línea o curva que quieras cortar',
+      extend:
+        'Extender: haz clic cerca del extremo de una línea o arco para alargarlo hasta el siguiente borde',
+    },
+    escEnds: 'Esc termina',
+    nothing: 'No hay nada hasta donde extender en esa dirección.',
+  },
+  pl: {
+    hints: {
+      trim: 'Przytnij: kliknij (lub przeciągnij przez) fragment linii lub krzywej do odcięcia',
+      extend:
+        'Przedłuż: kliknij blisko końca linii lub łuku, aby wydłużyć je do najbliższej krawędzi',
+    },
+    escEnds: 'Esc kończy',
+    nothing: 'W tym kierunku nie ma niczego, do czego można przedłużyć.',
+  },
+  ru: {
+    hints: {
+      trim: 'Обрезка: кликните (или проведите через) участок линии или кривой, который нужно удалить',
+      extend:
+        'Продление: кликните рядом с концом линии или дуги, чтобы продлить её до ближайшей границы',
+    },
+    escEnds: 'Esc завершает',
+    nothing: 'В этом направлении нет границы, до которой можно продлить.',
+  },
 });

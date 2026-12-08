@@ -1,6 +1,10 @@
-import { translatable } from '../../core/i18n/i18n';
+import { translatable, Translation } from '../../core/i18n/i18n';
+import { SETTINGS_TEXTS_ES } from './settings-texts.es';
+import { SETTINGS_TEXTS_FR } from './settings-texts.fr';
+import { SETTINGS_TEXTS_PL } from './settings-texts.pl';
+import { SETTINGS_TEXTS_RU } from './settings-texts.ru';
 
-/** Texts of the settings (design 015 E12). English is the source, German beside it. */
+/** Texts of the settings (design 015 E12). English is the source. */
 const EN = {
   title: 'Settings',
   sections: {
@@ -14,7 +18,15 @@ const EN = {
   theme: 'Appearance of the app',
   themes: { system: 'Like the system', light: 'Light', dark: 'Dark' },
   language: 'Language',
-  languages: { system: 'Like the system', en: 'English', de: 'Deutsch' },
+  languages: {
+    system: 'System',
+    de: 'Deutsch',
+    en: 'English',
+    fr: 'Français',
+    es: 'Español',
+    pl: 'Polski',
+    ru: 'Русский',
+  },
   startup: 'On start',
   startups: { startScreen: 'Start screen', emptyDocument: 'Empty document' },
   recoveryInterval: 'Recovery copy after changes (seconds)',
@@ -79,6 +91,8 @@ const EN = {
   unreadable: 'settings.json cannot be read; the settings apply only until the app quits.',
 } as const;
 
+export type SettingsTexts = Translation<typeof EN>;
+
 export const SETTINGS_TEXTS = translatable('settings', EN, {
   de: {
     title: 'Einstellungen',
@@ -93,7 +107,15 @@ export const SETTINGS_TEXTS = translatable('settings', EN, {
     theme: 'Erscheinungsbild der App',
     themes: { system: 'Wie das System', light: 'Hell', dark: 'Dunkel' },
     language: 'Sprache',
-    languages: { system: 'Wie das System', en: 'English', de: 'Deutsch' },
+    languages: {
+      system: 'System',
+      de: 'Deutsch',
+      en: 'English',
+      fr: 'Français',
+      es: 'Español',
+      pl: 'Polski',
+      ru: 'Русский',
+    },
     startup: 'Beim Start',
     startups: { startScreen: 'Startbildschirm', emptyDocument: 'Leeres Dokument' },
     recoveryInterval: 'Wiederherstellungskopie nach Änderungen (Sekunden)',
@@ -161,4 +183,8 @@ export const SETTINGS_TEXTS = translatable('settings', EN, {
     unreadable:
       'settings.json kann nicht gelesen werden; die Einstellungen gelten nur bis zum Beenden.',
   },
+  fr: SETTINGS_TEXTS_FR,
+  es: SETTINGS_TEXTS_ES,
+  pl: SETTINGS_TEXTS_PL,
+  ru: SETTINGS_TEXTS_RU,
 });

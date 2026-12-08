@@ -1,4 +1,8 @@
-import { translatable } from '../../core/i18n/i18n';
+import { translatable, type Translation } from '../../core/i18n/i18n';
+import { CONSTRAINT_ES } from './constraint-texts.es';
+import { CONSTRAINT_FR } from './constraint-texts.fr';
+import { CONSTRAINT_PL } from './constraint-texts.pl';
+import { CONSTRAINT_RU } from './constraint-texts.ru';
 
 /** Texts of constraints and driving dimensions (prompt 059). English is the source, German beside it. */
 const EN = {
@@ -65,6 +69,8 @@ const EN = {
   with: 'with',
 } as const;
 
+export type ConstraintTexts = Translation<typeof EN>;
+
 export const CONSTRAINT_TEXTS = translatable('constraints', EN, {
   de: {
     types: {
@@ -129,4 +135,8 @@ export const CONSTRAINT_TEXTS = translatable('constraints', EN, {
     none: 'Keine Abhängigkeiten an diesem Element.',
     with: 'mit',
   },
+  fr: CONSTRAINT_FR,
+  es: CONSTRAINT_ES,
+  pl: CONSTRAINT_PL,
+  ru: CONSTRAINT_RU,
 });

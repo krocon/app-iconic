@@ -125,6 +125,33 @@ describe('settings in the window (design 015 E11–E14)', () => {
       r.getAttribute('aria-label'),
     );
     expect(regions).toEqual(['Befehle', 'Hierarchie', 'Eigenschaften']);
+    // switch to French and verify native menu & dialog update immediately
+    select.value = 'fr';
+    select.dispatchEvent(new Event('change'));
+    await fixture.whenStable();
+    expect(language()).toBe('fr');
+    expect(document.documentElement.lang).toBe('fr');
+    expect(menus.spec().menus[0].label).not.toBe('File');
+    expect(menus.spec().menus[0].label).not.toBe('Datei');
+    // verify all 7 language choices (system + 6 languages) with native labels
+    expect([...select.options].map((o) => o.value)).toEqual([
+      'system',
+      'de',
+      'en',
+      'fr',
+      'es',
+      'pl',
+      'ru',
+    ]);
+    expect([...select.options].map((o) => o.textContent!.trim())).toEqual([
+      'System',
+      'Deutsch',
+      'English',
+      'Français',
+      'Español',
+      'Polski',
+      'Русский',
+    ]);
   });
 
   it('theme and panel visibility apply at once', async () => {

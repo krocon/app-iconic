@@ -1,13 +1,26 @@
 import { computed, DestroyRef, inject, Injectable, signal } from '@angular/core';
-import { language } from '../i18n/i18n';
+import { language, TranslatedLanguage } from '../i18n/i18n';
 import { KeymapApi } from '../menu/menu-api';
 import { KeymapOverrides } from '../menu/menu.models';
 import { ACTION_LABELS_DE } from './action-catalog.de';
+import { ACTION_LABELS_ES } from './action-catalog.es';
+import { ACTION_LABELS_FR } from './action-catalog.fr';
+import { ACTION_LABELS_PL } from './action-catalog.pl';
+import { ACTION_LABELS_RU } from './action-catalog.ru';
 import { checkArgs, ArgsSpec } from './action-args';
 import { ActionContext, actionDef, ActionDef, ActionGroup, ACTIONS } from './action-catalog';
 import { buildKeymap, Keymap } from './keymap';
 import { OS } from './platform';
 import { formatChord } from './shortcut';
+
+export const ACTION_LABELS: Readonly<Record<TranslatedLanguage, Readonly<Record<string, string>>>> =
+  {
+    de: ACTION_LABELS_DE,
+    fr: ACTION_LABELS_FR,
+    es: ACTION_LABELS_ES,
+    pl: ACTION_LABELS_PL,
+    ru: ACTION_LABELS_RU,
+  };
 
 /** What a feature offers for an action. */
 export interface ActionHandler {
@@ -173,7 +186,8 @@ export class ActionService {
     const own = this.handler(id)?.label?.();
     if (own !== undefined) return own;
     const en = actionDef(id)?.label ?? id;
-    return language() === 'de' ? (ACTION_LABELS_DE[id] ?? en) : en;
+    const lang = language();
+    return lang === 'en' ? en : (ACTION_LABELS[lang]?.[id] ?? en);
   }
 
   /** The chords of an action (canonical). */

@@ -1,4 +1,8 @@
-import { translatable } from '../../core/i18n/i18n';
+import { translatable, type Translation } from '../../core/i18n/i18n';
+import { CANVAS_ES } from './canvas-texts.es';
+import { CANVAS_FR } from './canvas-texts.fr';
+import { CANVAS_PL } from './canvas-texts.pl';
+import { CANVAS_RU } from './canvas-texts.ru';
 
 /** Texts of the canvas (English = source, German beside it; design 015 E13). */
 const EN = {
@@ -73,6 +77,8 @@ const EN = {
   },
 } as const;
 
+export type CanvasTexts = Translation<typeof EN>;
+
 export const CANVAS_TEXTS = translatable('canvas', EN, {
   de: {
     canvas: 'Arbeitsfläche 1024 × 1024',
@@ -144,4 +150,8 @@ export const CANVAS_TEXTS = translatable('canvas', EN, {
       tipCut: '⌥ + Klick fügt Teile wieder zusammen',
     },
   },
+  fr: CANVAS_FR,
+  es: CANVAS_ES,
+  pl: CANVAS_PL,
+  ru: CANVAS_RU,
 });

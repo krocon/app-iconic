@@ -2,7 +2,7 @@ import { ConfigWarning } from '../menu/menu.models';
 
 /** Mirror of Rust `ai-core::settings::Settings` (design 015; defaults: legacy §9). */
 export type ThemeChoice = 'system' | 'light' | 'dark';
-export type LanguageChoice = 'system' | 'en' | 'de';
+export type LanguageChoice = 'system' | 'de' | 'en' | 'fr' | 'es' | 'pl' | 'ru';
 /** What a window without a file starts with (prompt 082). */
 export type StartupChoice = 'startScreen' | 'emptyDocument';
 export type PanelKey = 'commands' | 'hierarchy' | 'properties';

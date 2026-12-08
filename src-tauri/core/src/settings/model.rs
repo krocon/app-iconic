@@ -248,7 +248,7 @@ pub struct Settings {
     pub schema_version: u32,
     /// `system` | `light` | `dark`.
     pub theme: String,
-    /// `system` | `en` | `de`.
+    /// `system` | `de` | `en` | `fr` | `es` | `pl` | `ru`.
     pub language: String,
     /// What a window without a file starts with (prompt 082): `startScreen` | `emptyDocument`.
     pub startup: String,

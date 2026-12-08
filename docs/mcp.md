@@ -1,3 +1,5 @@
+> **[English](mcp.md)** · [Deutsch](de/mcp.md) · [Français](fr/mcp.md) · [Español](es/mcp.md) · [Polski](pl/mcp.md) · [Русский](ru/mcp.md)
+
 # AI control (MCP)
 
 AppIconic can be driven by an AI assistant such as Claude Code or Claude Desktop through the

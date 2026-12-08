@@ -1,4 +1,8 @@
-import { translatable } from '../../../core/i18n/i18n';
+import { translatable, type Translation } from '../../../core/i18n/i18n';
+import { UNDO_ES } from './undo-texts.es';
+import { UNDO_FR } from './undo-texts.fr';
+import { UNDO_PL } from './undo-texts.pl';
+import { UNDO_RU } from './undo-texts.ru';
 
 /**
  * Names of undoable actions (legacy §12 `UndoController`, plus the icon.json actions of the
@@ -145,6 +149,8 @@ const EN = {
   changeClipUnits: 'Change Clip Path Units',
 } as const;
 
+export type UndoTexts = Translation<typeof EN>;
+
 export const UNDO_TEXTS = translatable('undo', EN, {
   de: {
     undo: 'Widerrufen',
@@ -275,6 +281,10 @@ export const UNDO_TEXTS = translatable('undo', EN, {
     removeClipPath: 'Beschneidungspfad entfernen',
     changeClipUnits: 'Einheiten des Beschneidungspfads ändern',
   },
+  fr: UNDO_FR,
+  es: UNDO_ES,
+  pl: UNDO_PL,
+  ru: UNDO_RU,
 });
 
 /** Key of an action name (`label` of a command). */
@@ -298,6 +308,26 @@ const VERBS = translatable(
       undoNamed: (name: string) => `Widerrufen: ${name}`,
       redoNamed: (name: string) => `Wiederholen: ${name}`,
       ai: (name: string) => `KI: ${name}`,
+    },
+    fr: {
+      undoNamed: (name: string) => `Annuler : ${name}`,
+      redoNamed: (name: string) => `Rétablir : ${name}`,
+      ai: (name: string) => `IA : ${name}`,
+    },
+    es: {
+      undoNamed: (name: string) => `Deshacer: ${name}`,
+      redoNamed: (name: string) => `Rehacer: ${name}`,
+      ai: (name: string) => `IA: ${name}`,
+    },
+    pl: {
+      undoNamed: (name: string) => `Cofnij: ${name}`,
+      redoNamed: (name: string) => `Ponów: ${name}`,
+      ai: (name: string) => `AI: ${name}`,
+    },
+    ru: {
+      undoNamed: (name: string) => `Отменить: ${name}`,
+      redoNamed: (name: string) => `Повторить: ${name}`,
+      ai: (name: string) => `ИИ: ${name}`,
     },
   },
 );

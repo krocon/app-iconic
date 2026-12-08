@@ -1,8 +1,12 @@
-import { translatable } from '../../core/i18n/i18n';
+import { translatable, Translation } from '../../core/i18n/i18n';
 import { MaskShape } from '../canvas/canvas-view.store';
 import { ExportFormat } from './export-options';
 import { ExportAppearance } from '../../core/export/export.models';
 import { AppIconPlatform } from './export-packages';
+import { EXPORT_TEXTS_ES } from './export-texts.es';
+import { EXPORT_TEXTS_FR } from './export-texts.fr';
+import { EXPORT_TEXTS_PL } from './export-texts.pl';
+import { EXPORT_TEXTS_RU } from './export-texts.ru';
 
 /** Texts of the export (design 012). English is the source, German beside it (015). */
 const EN = {
@@ -97,6 +101,8 @@ const EN = {
     'fill the background or export with a platform mask.',
 } as const;
 
+export type ExportTexts = Translation<typeof EN>;
+
 export const EXPORT_TEXTS = translatable('export', EN, {
   de: {
     title: 'Exportieren',
@@ -181,4 +187,8 @@ export const EXPORT_TEXTS = translatable('export', EN, {
       'Einige PNGs enthalten transparente Pixel. Apple erwartet App-Icons ohne Transparenz – ' +
       'fülle den Hintergrund oder exportiere mit einer Plattform-Maske.',
   },
+  fr: EXPORT_TEXTS_FR,
+  es: EXPORT_TEXTS_ES,
+  pl: EXPORT_TEXTS_PL,
+  ru: EXPORT_TEXTS_RU,
 });

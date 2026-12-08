@@ -33,4 +33,67 @@ export const IMAGE_LAYER_TEXTS = translatable('imageLayer', EN, {
       corner: 'Ebene um ihre Mitte skalieren',
     },
   },
+  fr: {
+    imported: (name: string) => `« ${name} » importé comme nouveau calque.`,
+    converted: (name: string) => `« ${name} » importé comme nouveau calque (converti en PNG).`,
+    replaced: (name: string) => `Image « ${name} » remplacée.`,
+    importFailed: 'L’image n’a pas pu être importée.',
+    replaceFailed: 'L’image n’a pas pu être remplacée.',
+    notDecodable: 'L’image n’a pas pu être lue.',
+    invalidSvg: 'Le fichier n’est pas un SVG valide.',
+    replaceNeedsRaster:
+      'Choisissez une image PNG, JPEG ou WebP pour remplacer l’image d’un calque.',
+    noRasterLayer: 'Sélectionnez un calque contenant une image PNG.',
+    handles: {
+      frame: 'Calque – faites glisser pour déplacer',
+      corner: 'Redimensionner le calque par rapport à son centre',
+    },
+  },
+  es: {
+    imported: (name: string) => `Se importó «${name}» como una nueva capa.`,
+    converted: (name: string) => `Se importó «${name}» como una nueva capa (convertida a PNG).`,
+    replaced: (name: string) => `Se reemplazó la imagen «${name}».`,
+    importFailed: 'No se pudo importar la imagen.',
+    replaceFailed: 'No se pudo reemplazar la imagen.',
+    notDecodable: 'No se pudo leer la imagen.',
+    invalidSvg: 'El archivo no es un SVG válido.',
+    replaceNeedsRaster: 'Elige una imagen PNG, JPEG o WebP para reemplazar la imagen de una capa.',
+    noRasterLayer: 'Selecciona una capa que muestre una imagen PNG.',
+    handles: {
+      frame: 'Capa: arrastra para mover',
+      corner: 'Escalar la capa respecto a su centro',
+    },
+  },
+  pl: {
+    imported: (name: string) => `Zaimportowano „${name}” jako nową warstwę.`,
+    converted: (name: string) =>
+      `Zaimportowano „${name}” jako nową warstwę (przekonwertowano do PNG).`,
+    replaced: (name: string) => `Zastąpiono obraz „${name}”.`,
+    importFailed: 'Nie udało się zaimportować obrazu.',
+    replaceFailed: 'Nie udało się zastąpić obrazu.',
+    notDecodable: 'Nie udało się odczytać obrazu.',
+    invalidSvg: 'Plik nie jest prawidłowym dokumentem SVG.',
+    replaceNeedsRaster: 'Wybierz obraz PNG, JPEG lub WebP, aby zastąpić obraz warstwy.',
+    noRasterLayer: 'Zaznacz warstwę wyświetlającą obraz PNG.',
+    handles: {
+      frame: 'Warstwa – przeciągnij, aby przesunąć',
+      corner: 'Skaluj warstwę względem jej środka',
+    },
+  },
+  ru: {
+    imported: (name: string) => `Изображение «${name}» импортировано как новый слой.`,
+    converted: (name: string) =>
+      `Изображение «${name}» импортировано как новый слой (преобразовано в PNG).`,
+    replaced: (name: string) => `Изображение «${name}» заменено.`,
+    importFailed: 'Не удалось импортировать изображение.',
+    replaceFailed: 'Не удалось заменить изображение.',
+    notDecodable: 'Не удалось прочитать изображение.',
+    invalidSvg: 'Файл не является корректным SVG.',
+    replaceNeedsRaster: 'Выберите изображение PNG, JPEG или WebP, чтобы заменить изображение слоя.',
+    noRasterLayer: 'Выберите слой с изображением PNG.',
+    handles: {
+      frame: 'Слой — перетащите, чтобы переместить',
+      corner: 'Масштабировать слой относительно центра',
+    },
+  },
 });

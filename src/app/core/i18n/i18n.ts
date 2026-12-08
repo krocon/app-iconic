@@ -1,5 +1,5 @@
 // Übernommen aus editlicious src/app/core/i18n/i18n.ts (Prompt 009, dort aus files-and-folders
-// Design 015 E5); erweitert um den tiefen Proxy (Design 015 E13).
+// Design 015 E5); erweitert um den tiefen Proxy (Design 015 E13) und 6 Sprachen (de/en/fr/es/pl/ru).
 import { signal } from '@angular/core';
 
 /**
@@ -9,7 +9,22 @@ import { signal } from '@angular/core';
  * and components keep `readonly t = XX_TEXTS`. The proxy is deep: a sub-object kept in a constant
  * (`const T = TOOLS_TEXTS.symbol`) follows the language too.
  */
-export type Language = 'en' | 'de';
+export type Language = 'en' | 'de' | 'fr' | 'es' | 'pl' | 'ru';
+export type TranslatedLanguage = Exclude<Language, 'en'>;
+
+export const LANGUAGES: readonly Language[] = ['en', 'de', 'fr', 'es', 'pl', 'ru'];
+export const TRANSLATED_LANGUAGES: readonly TranslatedLanguage[] = ['de', 'fr', 'es', 'pl', 'ru'];
+
+export function isLanguage(value: unknown): value is Language {
+  return (
+    value === 'en' ||
+    value === 'de' ||
+    value === 'fr' ||
+    value === 'es' ||
+    value === 'pl' ||
+    value === 'ru'
+  );
+}
 
 /** Same keys and signatures as the English catalog, strings widened. */
 export type Translation<T> = T extends (...args: infer A) => infer R
@@ -21,6 +36,8 @@ export type Translation<T> = T extends (...args: infer A) => infer R
       : T extends object
         ? { readonly [K in keyof T]: Translation<T[K]> }
         : T;
+
+export type TranslationMap<T> = Readonly<Record<TranslatedLanguage, Translation<T>>>;
 
 const current = signal<Language>('en');
 
@@ -41,10 +58,20 @@ function systemLocales(): readonly string[] {
   return navigator.languages?.length ? navigator.languages : [navigator.language];
 }
 
-/** The language of the system: German if the first preferred language is German, else English. */
+/** The language of the system: first preferred supported locale (`de|en|fr|es|pl|ru`), else English. */
 export function systemLanguage(locales: readonly string[] = systemLocales()): Language {
-  const first = (locales[0] ?? '').toLowerCase();
-  return first === 'de' || first.startsWith('de-') ? 'de' : 'en';
+  for (const tag of locales) {
+    const base = (tag ?? '').trim().toLowerCase().split(/[-_]/)[0];
+    if (isLanguage(base)) {
+      return base;
+    }
+  }
+  return 'en';
+}
+
+/** Plural category for `n` in the current language (`one` / `few` / `many` / `other`). */
+export function plural(n: number, lang: Language = current()): Intl.LDMLPluralRule {
+  return new Intl.PluralRules(lang).select(n);
 }
 
 /** All catalogs (completeness test). */
@@ -111,7 +138,7 @@ function deep<T extends object>(
 export function translatable<T extends object>(
   name: string,
   en: T,
-  tr: { readonly de: Translation<T> },
+  tr: TranslationMap<T>,
 ): Translation<T> {
   CATALOGS.set(name, { en, tr: tr as Record<string, object> });
   return deep(en, tr as Record<string, object>, []) as unknown as Translation<T>;
@@ -120,7 +147,7 @@ export function translatable<T extends object>(
 /** Translates an English text through a phrase book (reactive); unknown texts stay English. */
 export function phrasebook(
   name: string,
-  tr: { readonly de: Readonly<Record<string, string>> },
+  tr: Readonly<Record<TranslatedLanguage, Readonly<Record<string, string>>>>,
 ): (en: string) => string {
   PHRASEBOOKS.set(name, tr);
   return (en) => {

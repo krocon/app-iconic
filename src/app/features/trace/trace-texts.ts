@@ -1,4 +1,8 @@
-import { translatable } from '../../core/i18n/i18n';
+import { translatable, Translation } from '../../core/i18n/i18n';
+import { TRACE_ES } from './trace-texts.es';
+import { TRACE_FR } from './trace-texts.fr';
+import { TRACE_PL } from './trace-texts.pl';
+import { TRACE_RU } from './trace-texts.ru';
 
 /** Texts of "Trace Image" (prompt 087). */
 const EN = {
@@ -62,6 +66,8 @@ const EN = {
   notDecodable: 'The image could not be read.',
 } as const;
 
+export type TraceTranslation = Translation<typeof EN>;
+
 export const TRACE_TEXTS = translatable('trace', EN, {
   de: {
     title: 'Bild nachzeichnen',
@@ -124,4 +130,8 @@ export const TRACE_TEXTS = translatable('trace', EN, {
     noClipboardImage: 'Die Zwischenablage enthält kein Bild.',
     notDecodable: 'Das Bild konnte nicht gelesen werden.',
   },
+  fr: TRACE_FR,
+  es: TRACE_ES,
+  pl: TRACE_PL,
+  ru: TRACE_RU,
 });

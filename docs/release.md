@@ -1,109 +1,112 @@
-# Release und Distribution
+> **[English](release.md)** · [Deutsch](de/release.md) · [Français](fr/release.md) · [Español](es/release.md) · [Polski](pl/release.md) · [Русский](ru/release.md)
 
-> Stand: Prompt 030 (Design `prompts/done/030-release-distribution.design.md`), übernommen aus editlicious
-> (Design 012 + 014), dort aus comic-commander-tauri und files-and-folders-tauri. **Tags, Veröffentlichung und
-> Signierung nur mit Marcs ausdrücklicher Freigabe** (CLAUDE.md §6). Lizenz: **MIT** (`LICENSE`, `license` in
+# Release and Distribution
+
+> Status: Prompt 030 (design `prompts/done/030-release-distribution.design.md`), adapted from editlicious
+> (design 012 + 014), originally from comic-commander-tauri and files-and-folders-tauri. **Tags, publishing, and
+> signing require Marc's explicit approval** (CLAUDE.md §6). License: **MIT** (`LICENSE`, `license` in
 > `Cargo.toml`/`package.json`, `bundle.license` in `tauri.conf.json`).
 
-## Version – eine Quelle
+## Version – Single Source of Truth
 
-| Datei                                | Version                                                                    |
-| ------------------------------------ | -------------------------------------------------------------------------- |
-| `package.json`                       | **Quelle** (`"version"`)                                                   |
-| `src-tauri/tauri.conf.json`          | `"version": "../package.json"` – Tauri liest sie dort (App, Pakete, About) |
-| `src-tauri/Cargo.toml`, `Cargo.lock` | Kopie des Crates `app-iconic`, gesetzt von `scripts/version.mjs`           |
+| File                                 | Version                                                                   |
+| ------------------------------------ | ------------------------------------------------------------------------- |
+| `package.json`                       | **Source** (`"version"`)                                                  |
+| `src-tauri/tauri.conf.json`          | `"version": "../package.json"` – Tauri reads it from there (app, packages, About) |
+| `src-tauri/Cargo.toml`, `Cargo.lock` | Copy of the `app-iconic` crate version, set by `scripts/version.mjs`      |
 
 ```bash
-pnpm version:set 0.2.0      # schreibt package.json, Cargo.toml, Cargo.lock (kein Commit, kein Tag)
-pnpm version:check          # Teil von `pnpm check` und des Release-Workflows
+pnpm version:set 0.2.0      # writes package.json, Cargo.toml, Cargo.lock (no commit, no tag)
+pnpm version:check          # part of `pnpm check` and the release workflow
 ```
 
-## Die Pipeline (`.github/workflows/release.yml`)
+## The Pipeline (`.github/workflows/release.yml`)
 
-| Job                                    | Was                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   |
-| -------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Pre-flight**                         | Versionen gleich (und = Tag), alle `scripts/*.test.mjs`, Release Notes seit dem letzten Tag (Zusammenfassung des Laufs und Text des Entwurfs)                                                                                                                                                                                                                                                                                                                                                         |
-| **Packages (macos / linux / windows)** | `pnpm notices:check`, optional Signierung, MCP-Sidecar (`scripts/mcp-sidecar.mjs`), Bauen mit `tauri-action` und `--config src-tauri/tauri.sidecar.conf.json`; dann `scripts/collect-packages.mjs` (alle Arten da, Größen, SHA-256). Linux: `.deb` enthält Programm, Sidecar, Lizenzhinweise, Mime-Typ, `.desktop` mit `%F`/`MimeType`, `postinst`. macOS: universal (x86_64 + arm64), Sidecar, Lizenzhinweise, `.icon` als Package-Dokument mit Rang `Alternate`. Artefakt `packages-<os>` (14 Tage) |
-| **SHA256SUMS.txt**                     | eine Prüfsummendatei über alle Pakete, mit `sha256sum -c` geprüft                                                                                                                                                                                                                                                                                                                                                                                                                                     |
+| Job                                    | What                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 |
+| -------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Pre-flight**                         | Versions match (and equal the tag), all `scripts/*.test.mjs`, release notes since the last tag (run summary and draft release body)                                                                                                                                                                                                                                                                                                                                                                                  |
+| **Packages (macos / linux / windows)** | `pnpm notices:check`, optional signing, MCP sidecar (`scripts/mcp-sidecar.mjs`), build with `tauri-action` and `--config src-tauri/tauri.sidecar.conf.json`; then `scripts/collect-packages.mjs` (all package types present, sizes, SHA-256). Linux: `.deb` contains binary, sidecar, license notices, MIME type, `.desktop` with `%F`/`MimeType`, `postinst`. macOS: universal (x86_64 + arm64), sidecar, license notices, `.icon` as package document with rank `Alternate`. Artifact `packages-<os>` (14 days) |
+| **SHA256SUMS.txt**                     | Single checksum file covering all packages, verified with `sha256sum -c`                                                                                                                                                                                                                                                                                                                                                                                                                                             |
 
-| Auslöser                                                             | Ergebnis                                                           |
-| -------------------------------------------------------------------- | ------------------------------------------------------------------ |
-| Actions → **Release** → Run workflow, Modus **`dry-run`** (Standard) | nur Pakete + Prüfsummen als Artefakte – **kein Tag, kein Release** |
-| Run workflow, Modus **`draft`**                                      | zusätzlich Release-**Entwurf** `vX.Y.Z`                            |
-| Tag `vX.Y.Z` pushen                                                  | Entwurf zu diesem Tag (Tag muss zu `package.json` passen)          |
+| Trigger                                                            | Result                                                               |
+| ------------------------------------------------------------------ | -------------------------------------------------------------------- |
+| Actions → **Release** → Run workflow, mode **`dry-run`** (default) | Packages + checksums as artifacts only – **no tag, no release**      |
+| Run workflow, mode **`draft`**                                     | Additionally creates a **draft** release `vX.Y.Z`                    |
+| Push tag `vX.Y.Z`                                                  | Draft release for this tag (tag must match `package.json`)           |
 
-Veröffentlicht wird nie automatisch; Versionen `0.x` werden als Pre-release angelegt.
+Releases are never published automatically; `0.x` versions are created as pre-releases.
 
-## Ablauf eines Releases
+## Release Workflow
 
-1. `main` ist grün (CI) und ein Probelauf (`dry-run`) war grün.
-2. `pnpm version:set X.Y.Z`, `pnpm notices`, `pnpm licenses:report`, `pnpm check`, Commit `chore: release X.Y.Z`.
-3. Release Notes ansehen: `pnpm release:notes`.
-4. Tag pushen (`git tag vX.Y.Z && git push origin vX.Y.Z`) **oder** Run workflow mit Modus `draft`.
-5. Pakete aus dem Entwurf installieren und prüfen (unten), Entwurf von Hand veröffentlichen.
+1. `main` is green (CI) and a trial run (`dry-run`) succeeded.
+2. Run `pnpm version:set X.Y.Z`, `pnpm notices`, `pnpm licenses:report`, `pnpm check`, commit `chore: release X.Y.Z`.
+3. Review release notes: `pnpm release:notes`.
+4. Push the tag (`git tag vX.Y.Z && git push origin vX.Y.Z`) **or** run the workflow in `draft` mode.
+5. Install and verify packages from the draft (see below), then publish the draft manually.
 
-## Pakete je OS (`tauri.conf.json` + `tauri.<os>.conf.json`)
+## Packages per OS (`tauri.conf.json` + `tauri.<os>.conf.json`)
 
-| OS      | Pakete                      | Einstellungen                                                                                         |
-| ------- | --------------------------- | ----------------------------------------------------------------------------------------------------- |
-| macOS   | `.app`, `.dmg` (universal)  | `minimumSystemVersion` 12.0, Hardened Runtime, `entitlements.plist` (nur vom Nutzer gewählte Dateien) |
-| Windows | `.msi`, `-setup.exe` (NSIS) | `installMode: currentUser`, Englisch/Deutsch, WebView2 per Bootstrapper                               |
-| Linux   | `.deb`, `.rpm`, `.AppImage` | gebaut auf `ubuntu-22.04`; deb-Abschnitt `graphics`                                                   |
+| OS      | Packages                    | Settings                                                                                       |
+| ------- | --------------------------- | ---------------------------------------------------------------------------------------------- |
+| macOS   | `.app`, `.dmg` (universal)  | `minimumSystemVersion` 12.0, Hardened Runtime, `entitlements.plist` (user-selected files only) |
+| Windows | `.msi`, `-setup.exe` (NSIS) | `installMode: currentUser`, English/German, WebView2 via bootstrapper                          |
+| Linux   | `.deb`, `.rpm`, `.AppImage` | built on `ubuntu-22.04`; deb section `graphics`                                                |
 
-Lokal: `pnpm tauri:build:mac` (universal), `pnpm tauri:build:mac:local`, `pnpm tauri:build:linux`,
-`pnpm tauri:build:windows`; mit Sidecar zusätzlich `node scripts/mcp-sidecar.mjs` und
+Local builds: `pnpm tauri:build:mac` (universal), `pnpm tauri:build:mac:local`, `pnpm tauri:build:linux`,
+`pnpm tauri:build:windows`; with sidecar, also run `node scripts/mcp-sidecar.mjs` and pass
 `--config src-tauri/tauri.sidecar.conf.json`.
 
-## Dateizuordnung `.icon`
+## `.icon` File Association
 
-| OS      | Wie                                                                                                                                                                                                 | Wirkung                                                                                                              |
-| ------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------- |
-| macOS   | `src-tauri/Info.plist` (von Tauri eingemischt): `CFBundleDocumentTypes` mit Endung `icon`, `LSTypeIsPackage`, Rolle Editor, Rang **Alternate**                                                      | „Öffnen mit › AppIconic“; Icon Composer bleibt Standard. Kein eigener UTI (Apples Bezeichner ist nicht dokumentiert) |
-| Windows | `tauri.windows.conf.json` → `fileAssociations`                                                                                                                                                      | `.icon` öffnet mit AppIconic (dort kein anderer Besitzer)                                                            |
-| Linux   | `tauri.linux.conf.json`: `MimeType=application/x-icon-composer` + `/usr/share/mime/packages/app-iconic.xml` (Glob `*.icon`, Unterklasse von ZIP), `postinst`/`postrm` aktualisieren die Datenbanken | im Dateimanager „Öffnen mit“ (deb/rpm; AppImage ohne Zuordnung)                                                      |
+| OS      | How                                                                                                                                                                                               | Effect                                                                                                                |
+| ------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------- |
+| macOS   | `src-tauri/Info.plist` (merged by Tauri): `CFBundleDocumentTypes` with extension `icon`, `LSTypeIsPackage`, role Editor, rank **Alternate**                                                       | "Open With › AppIconic"; Icon Composer remains the default. No custom UTI (Apple's identifier is undocumented)        |
+| Windows | `tauri.windows.conf.json` → `fileAssociations`                                                                                                                                                    | `.icon` opens with AppIconic (no other owner on Windows)                                                              |
+| Linux   | `tauri.linux.conf.json`: `MimeType=application/x-icon-composer` + `/usr/share/mime/packages/app-iconic.xml` (glob `*.icon`, subclass of ZIP), `postinst`/`postrm` update the MIME/desktop databases | "Open With" in the file manager (deb/rpm; AppImage has no file association)                                           |
 
-Dateien kommen so in die App: Kommandozeile beim ersten Start, ein zweiter Start (Windows/Linux) über
-`tauri-plugin-single-instance`, der Finder (macOS) als `RunEvent::Opened` – auch bei laufender App. Das erste
-Fenster nimmt die erste Datei, solange es noch startet; eine schon offene Datei holt ihr Fenster nach vorn; sonst
-öffnet jede Datei ein neues Fenster (`src-tauri/src/open_files.rs`).
+Files enter the app via: command-line arguments on initial launch, a second-instance launch (Windows/Linux) via
+`tauri-plugin-single-instance`, and Finder (macOS) as `RunEvent::Opened` – including while the app is already running.
+The first window claims the first file while it is still starting up; an already-open file brings its window to the
+front; otherwise each file opens in a new window (`src-tauri/src/open_files.rs`).
 
-## „Im Ordner zeigen“
+## "Show in Folder"
 
-Nach einem Export zeigt der Export-Dialog **Im Ordner zeigen** (Aktion `file.revealExport`, File-Menü
-„Show Last Export in Folder“). Rust zeigt nur Dateien, die dieser Prozess exportiert hat (`reveal.rs`):
-`open -R` (macOS), `explorer /select,` (Windows), `xdg-open <Ordner>` (Linux). Ein Share-Sheet ist bewusst nicht
-eingebaut (Design 030 E6).
+After an export, the export dialog offers **Show in Folder** (action `file.revealExport`, File menu
+"Show Last Export in Folder"). Rust only reveals files exported by this process (`reveal.rs`):
+`open -R` (macOS), `explorer /select,` (Windows), `xdg-open <dir>` (Linux). A share sheet is intentionally not
+implemented (design 030 E6).
 
-## Lizenzhinweise und Lizenzbericht
+## License Notices and License Report
 
-- **`THIRD-PARTY-NOTICES.txt`** (`pnpm notices`): Lizenztexte aller ausgelieferten Teile – Rust-Crates über
-  normale Abhängigkeiten aller Zielplattformen, npm-Laufzeitpakete (darunter Lucide aus `lucide-static`). Liegt in
-  jedem Paket (`bundle.resources`) und im About-Dialog („Third-party licences…“). `pnpm notices:check` (in
-  `pnpm check` und im Workflow) schlägt fehl, wenn sie veraltet ist – **nach jeder Abhängigkeitsänderung
-  `pnpm notices` ausführen und mit committen**.
-- **`docs/licenses.md`** (`pnpm licenses:report`): Übersicht aller Lizenzen; `pnpm licenses:check` prüft Aktualität
-  und dass jede nicht rein permissive Lizenz geprüft ist (`REVIEWED`: MPL-2.0-Crates von Tauri, unverändert).
+- **`THIRD-PARTY-NOTICES.txt`** (`pnpm notices`): License texts of all shipped components – Rust crates across
+  normal dependencies of all target platforms, plus runtime npm packages (including Lucide from `lucide-static`).
+  Bundled in every package (`bundle.resources`) and displayed in the About dialog ("Third-party licences…").
+  `pnpm notices:check` (in `pnpm check` and the workflow) fails if it is out of date – **run `pnpm notices` and
+  commit it after every dependency change**.
+- **`docs/licenses.md`** (`pnpm licenses:report`): Overview of all licenses; `pnpm licenses:check` verifies it is up
+  to date and that every non-purely-permissive license has been reviewed (`REVIEWED`: MPL-2.0 crates from Tauri,
+  unmodified).
 
-## Signierung und Notarisierung (vorbereitet, nicht eingerichtet)
+## Signing and Notarization (prepared, not configured)
 
-Ohne Secrets baut der Workflow **unsigniert**: macOS – Rechtsklick → Öffnen; Windows – SmartScreen „Weitere
-Informationen“ → „Trotzdem ausführen“. Secrets unter GitHub → Settings → Secrets and variables → Actions; dieselben
-Zertifikate wie bei Files and Folders, Comic Commander und editlicious.
+Without secrets, the workflow builds **unsigned**: macOS – right-click → Open; Windows – SmartScreen "More info" →
+"Run anyway". Configure secrets under GitHub → Settings → Secrets and variables → Actions; uses the same certificates
+as Files and Folders, Comic Commander, and editlicious.
 
-| Secret                                                       | Inhalt                                                                   |
-| ------------------------------------------------------------ | ------------------------------------------------------------------------ |
-| `APPLE_CERTIFICATE`, `APPLE_CERTIFICATE_PASSWORD`            | `.p12` des Developer-ID-Application-Zertifikats (base64) und Passwort    |
-| `APPLE_SIGNING_IDENTITY`                                     | z. B. `Developer ID Application: … (TEAMID)`                             |
-| `APPLE_API_ISSUER`, `APPLE_API_KEY`, `APPLE_API_PRIVATE_KEY` | empfohlen für die Notarisierung: App-Store-Connect-API-Schlüssel         |
-| `APPLE_ID`, `APPLE_PASSWORD`, `APPLE_TEAM_ID`                | alternativ: Apple-ID, app-spezifisches Passwort, Team-ID                 |
-| `WINDOWS_CERTIFICATE`, `WINDOWS_CERTIFICATE_PASSWORD`        | `.pfx` (base64) und Passwort; der Workflow setzt `certificateThumbprint` |
+| Secret                                                       | Contents                                                                |
+| ------------------------------------------------------------ | ----------------------------------------------------------------------- |
+| `APPLE_CERTIFICATE`, `APPLE_CERTIFICATE_PASSWORD`            | `.p12` of the Developer ID Application certificate (base64) and password |
+| `APPLE_SIGNING_IDENTITY`                                     | e.g., `Developer ID Application: … (TEAMID)`                            |
+| `APPLE_API_ISSUER`, `APPLE_API_KEY`, `APPLE_API_PRIVATE_KEY` | recommended for notarization: App Store Connect API key                 |
+| `APPLE_ID`, `APPLE_PASSWORD`, `APPLE_TEAM_ID`                | alternative: Apple ID, app-specific password, team ID                   |
+| `WINDOWS_CERTIFICATE`, `WINDOWS_CERTIFICATE_PASSWORD`        | `.pfx` (base64) and password; the workflow sets `certificateThumbprint` |
 
-Der MCP-Sidecar liegt im App-Bundle und wird mit ihr signiert.
+The MCP sidecar lives inside the app bundle and is signed along with it.
 
-## Prüfen (Akzeptanz)
+## Verification (Acceptance)
 
-| OS      | Was                                                                                         | Stand                                            |
-| ------- | ------------------------------------------------------------------------------------------- | ------------------------------------------------ |
-| Linux   | `.deb` bauen, Inhalt prüfen (Programm, Sidecar, Hinweise, Mime-XML, `.desktop`, `postinst`) | im Container gebaut (Prompt 030) und im Workflow |
-| macOS   | `.dmg` installieren, starten; „Öffnen mit › AppIconic“ auf einem `.icon`                    | Marc (Mac)                                       |
-| Windows | `-setup.exe` ohne Admin installieren, starten, `.icon` per Doppelklick                      | Workflow-Artefakt, Test offen                    |
+| OS      | What                                                                                       | Status                                         |
+| ------- | ------------------------------------------------------------------------------------------ | ---------------------------------------------- |
+| Linux   | Build `.deb`, inspect contents (binary, sidecar, notices, MIME XML, `.desktop`, `postinst`) | built in container (Prompt 030) and in workflow |
+| macOS   | Install `.dmg`, launch; "Open With › AppIconic" on a `.icon` file                          | Marc (Mac)                                     |
+| Windows | Install `-setup.exe` without admin rights, launch, double-click a `.icon` file             | workflow artifact, testing pending             |

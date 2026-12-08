@@ -1,5 +1,9 @@
-import { phrasebook, translatable } from '../../core/i18n/i18n';
+import { phrasebook, translatable, Translation } from '../../core/i18n/i18n';
 import { SectionId } from './property-spec';
+import { PROPERTIES_ES, PROPERTY_LABELS_ES } from './properties-texts.es';
+import { PROPERTIES_FR, PROPERTY_LABELS_FR } from './properties-texts.fr';
+import { PROPERTIES_PL, PROPERTY_LABELS_PL } from './properties-texts.pl';
+import { PROPERTIES_RU, PROPERTY_LABELS_RU } from './properties-texts.ru';
 
 /** Texts of the properties panel (design 009 E9). English is the source, German beside it (015). */
 const EN = {
@@ -66,6 +70,8 @@ const EN = {
   },
 } as const;
 
+export type PropertiesTranslation = Translation<typeof EN>;
+
 export const PROPERTIES_TEXTS = translatable('properties', EN, {
   de: {
     nothingSelected: 'Nichts ausgewählt',
@@ -128,82 +134,95 @@ export const PROPERTIES_TEXTS = translatable('properties', EN, {
       matrix: 'Matrix',
     },
   },
+  fr: PROPERTIES_FR,
+  es: PROPERTIES_ES,
+  pl: PROPERTIES_PL,
+  ru: PROPERTIES_RU,
 });
+
+const PROPERTY_LABELS_DE = {
+  // options of the icon toggles (prompt 073 E2)
+  Butt: 'Stumpf',
+  Round: 'Rund',
+  Square: 'Überstehend',
+  Miter: 'Spitz',
+  Bevel: 'Abgeschrägt',
+  'Non-zero': 'Nicht null',
+  'Even-odd': 'Gerade-ungerade',
+  Start: 'Anfang',
+  'Font Style': 'Schriftstil',
+  'Letter Spacing': 'Zeichenabstand',
+  Normal: 'Normal',
+  Italic: 'Kursiv',
+  Middle: 'Mitte',
+  End: 'Ende',
+  X: 'X',
+  Y: 'Y',
+  Width: 'Breite',
+  Height: 'Höhe',
+  'Corner Radius X': 'Eckenradius X',
+  'Corner Radius Y': 'Eckenradius Y',
+  'Radius X': 'Radius X',
+  'Radius Y': 'Radius Y',
+  'Center X': 'Mitte X',
+  'Center Y': 'Mitte Y',
+  Radius: 'Radius',
+  'Start X': 'Start X',
+  'Start Y': 'Start Y',
+  'End X': 'Ende X',
+  'End Y': 'Ende Y',
+  'Path Data': 'Pfaddaten',
+  Points: 'Punkte',
+  Reference: 'Verweis',
+  'View Box': 'View Box',
+  Offset: 'Versatz',
+  Fill: 'Füllung',
+  'Fill Opacity': 'Deckkraft der Füllung',
+  'Fill Rule': 'Füllregel',
+  Opacity: 'Deckkraft',
+  Display: 'Anzeige',
+  Visibility: 'Sichtbarkeit',
+  'Stop Color': 'Farbe des Farbstopps',
+  'Stop Opacity': 'Deckkraft des Farbstopps',
+  Stroke: 'Kontur',
+  'Stroke Opacity': 'Deckkraft der Kontur',
+  'Stroke Width': 'Konturstärke',
+  'Dash Array': 'Strichmuster',
+  'Dash Offset': 'Strichversatz',
+  'Line Cap': 'Linienende',
+  'Line Join': 'Linienecke',
+  'Miter Limit': 'Gehrungsgrenze',
+  'Non-scaling Stroke': 'Kontur nicht skalieren',
+  Content: 'Inhalt',
+  'Font Size': 'Schriftgröße',
+  'Font Family': 'Schriftart',
+  'Font Weight': 'Schriftstärke',
+  Anchor: 'Anker',
+  Decoration: 'Auszeichnung',
+  Transform: 'Transformation',
+  ID: 'ID',
+  Filter: 'Filter',
+  Mask: 'Maske',
+  'Aspect Ratio': 'Seitenverhältnis',
+  // transform steps (transform-step-row.ts)
+  Angle: 'Winkel',
+  'Pivot X': 'Drehpunkt X',
+  'Pivot Y': 'Drehpunkt Y',
+  // symbol variants (lucide-provider.ts)
+  Weight: 'Stärke',
+} as const;
+
+export type PropertyLabelKey = keyof typeof PROPERTY_LABELS_DE;
+export type PropertyLabels = Readonly<Record<PropertyLabelKey, string>>;
 
 /**
  * Names of SVG properties and transform fields (`property-defs.ts`, `transform-step-row.ts`) in
  * the UI language; attribute names themselves (`stroke-linecap`) stay as they are.
  */
 export const propertyLabel = phrasebook('properties.labels', {
-  de: {
-    // options of the icon toggles (prompt 073 E2)
-    Butt: 'Stumpf',
-    Round: 'Rund',
-    Square: 'Überstehend',
-    Miter: 'Spitz',
-    Bevel: 'Abgeschrägt',
-    'Non-zero': 'Nicht null',
-    'Even-odd': 'Gerade-ungerade',
-    Start: 'Anfang',
-    'Font Style': 'Schriftstil',
-    'Letter Spacing': 'Zeichenabstand',
-    Normal: 'Normal',
-    Italic: 'Kursiv',
-    Middle: 'Mitte',
-    End: 'Ende',
-    X: 'X',
-    Y: 'Y',
-    Width: 'Breite',
-    Height: 'Höhe',
-    'Corner Radius X': 'Eckenradius X',
-    'Corner Radius Y': 'Eckenradius Y',
-    'Radius X': 'Radius X',
-    'Radius Y': 'Radius Y',
-    'Center X': 'Mitte X',
-    'Center Y': 'Mitte Y',
-    Radius: 'Radius',
-    'Start X': 'Start X',
-    'Start Y': 'Start Y',
-    'End X': 'Ende X',
-    'End Y': 'Ende Y',
-    'Path Data': 'Pfaddaten',
-    Points: 'Punkte',
-    Reference: 'Verweis',
-    'View Box': 'View Box',
-    Offset: 'Versatz',
-    Fill: 'Füllung',
-    'Fill Opacity': 'Deckkraft der Füllung',
-    'Fill Rule': 'Füllregel',
-    Opacity: 'Deckkraft',
-    Display: 'Anzeige',
-    Visibility: 'Sichtbarkeit',
-    'Stop Color': 'Farbe des Farbstopps',
-    'Stop Opacity': 'Deckkraft des Farbstopps',
-    Stroke: 'Kontur',
-    'Stroke Opacity': 'Deckkraft der Kontur',
-    'Stroke Width': 'Konturstärke',
-    'Dash Array': 'Strichmuster',
-    'Dash Offset': 'Strichversatz',
-    'Line Cap': 'Linienende',
-    'Line Join': 'Linienecke',
-    'Miter Limit': 'Gehrungsgrenze',
-    'Non-scaling Stroke': 'Kontur nicht skalieren',
-    Content: 'Inhalt',
-    'Font Size': 'Schriftgröße',
-    'Font Family': 'Schriftart',
-    'Font Weight': 'Schriftstärke',
-    Anchor: 'Anker',
-    Decoration: 'Auszeichnung',
-    Transform: 'Transformation',
-    ID: 'ID',
-    Filter: 'Filter',
-    Mask: 'Maske',
-    'Aspect Ratio': 'Seitenverhältnis',
-    // transform steps (transform-step-row.ts)
-    Angle: 'Winkel',
-    'Pivot X': 'Drehpunkt X',
-    'Pivot Y': 'Drehpunkt Y',
-    // symbol variants (lucide-provider.ts)
-    Weight: 'Stärke',
-  },
+  de: PROPERTY_LABELS_DE,
+  fr: PROPERTY_LABELS_FR,
+  es: PROPERTY_LABELS_ES,
+  pl: PROPERTY_LABELS_PL,
+  ru: PROPERTY_LABELS_RU,
 });

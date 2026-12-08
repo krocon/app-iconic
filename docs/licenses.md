@@ -78,5 +78,5 @@
 
 ## npm – development tooling (not shipped)
 
-374 packages; not purely permissive: 6
+368 packages; not purely permissive: 5
 (build tools only, not part of the distributed app).

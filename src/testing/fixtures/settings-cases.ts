@@ -186,7 +186,7 @@ export const SETTINGS_CASES: { defaults: unknown; cases: SettingsCase[] } = {
       name: 'unknown enum values fall back',
       input: {
         theme: 'sepia',
-        language: 'fr',
+        language: 'ja',
         canvas: {
           gridOrigin: 'middle',
           selectionMode: 'lasso',
@@ -230,6 +230,11 @@ export const SETTINGS_CASES: { defaults: unknown; cases: SettingsCase[] } = {
         ['export.mask', 'squircle'],
         ['export.platforms', ['ios', 'watchos']],
       ],
+    },
+    {
+      name: 'all six language codes are valid',
+      input: { language: 'pl' },
+      expect: [['language', 'pl']],
     },
     {
       name: 'recovery interval (prompt 083): seconds, 0 = off',

@@ -38,4 +38,76 @@ export const PEN_TEXTS = translatable('pen', EN, {
     failed: 'Der Pfad konnte nicht gezeichnet werden.',
     escEnds: 'Esc beendet',
   },
+  fr: {
+    pen: {
+      start:
+        'Plume : cliquez pour un sommet, faites glisser pour un point lisse · cliquez sur l’extrémité du tracé sélectionné pour continuer',
+      drawing:
+        'Plume : cliquez / faites glisser le point suivant · premier point ferme · dernier point : sommet · Alt dissocie les poignées · Maj 45° · Entrée termine',
+    },
+    curvature: {
+      start:
+        'Courbure : cliquez pour placer des points, le tracé s’incurve à travers eux · cliquez sur un tracé sélectionné pour le modifier',
+      drawing:
+        'Courbure : cliquez sur le point suivant · Alt-clic / double-clic : sommet ↔ lisse · premier point ferme · Retour arrière supprime · Entrée termine',
+      editing:
+        'Courbure : faites glisser un point · cliquez sur le tracé pour en ajouter un · Alt-clic / double-clic : sommet ↔ lisse · Retour arrière supprime · Échap termine',
+    },
+    failed: 'Impossible de dessiner le tracé.',
+    escEnds: 'Échap termine',
+  },
+  es: {
+    pen: {
+      start:
+        'Pluma: clic para vértice, arrastre para punto suave · clic en el extremo del trazado seleccionado para continuar',
+      drawing:
+        'Pluma: clic / arrastre el siguiente punto · primer punto cierra · último punto: vértice · Alt separa manejadores · Mayús 45° · Intro finaliza',
+    },
+    curvature: {
+      start:
+        'Curvatura: haga clic en puntos y el trazado se curvará por ellos · clic en un trazado seleccionado para editarlo',
+      drawing:
+        'Curvatura: clic en el siguiente punto · Alt-clic / doble clic: vértice ↔ suave · primer punto cierra · Retroceso elimina · Intro finaliza',
+      editing:
+        'Curvatura: arrastre un punto · clic en el trazado para añadir uno · Alt-clic / doble clic: vértice ↔ suave · Retroceso elimina · Esc finaliza',
+    },
+    failed: 'No se pudo dibujar el trazado.',
+    escEnds: 'Esc finaliza',
+  },
+  pl: {
+    pen: {
+      start:
+        'Pióro: kliknij punkt narożny, przeciągnij gładki · kliknij koniec zaznaczonej ścieżki, aby kontynuować',
+      drawing:
+        'Pióro: kliknij / przeciągnij kolejny punkt · pierwszy punkt zamyka · ostatni punkt: narożnik · Alt łamie uchwyty · Shift 45° · Enter kończy',
+    },
+    curvature: {
+      start:
+        'Krzywizna: klikaj punkty, a ścieżka wygnie się przez nie · kliknij zaznaczoną ścieżkę, aby ją edytować',
+      drawing:
+        'Krzywizna: kliknij kolejny punkt · Alt + klik / dwuklik: narożny ↔ gładki · pierwszy punkt zamyka · Backspace usuwa · Enter kończy',
+      editing:
+        'Krzywizna: przeciągnij punkt · kliknij ścieżkę, aby dodać punkt · Alt + klik / dwuklik: narożny ↔ gładki · Backspace usuwa · Esc kończy',
+    },
+    failed: 'Nie udało się narysować ścieżki.',
+    escEnds: 'Esc kończy',
+  },
+  ru: {
+    pen: {
+      start:
+        'Перо: клик — угол, перетаскивание — сглаженная точка · клик по концу выделенного контура продолжит его',
+      drawing:
+        'Перо: клик / перетаскивание следующей точки · первая точка замыкает · последняя точка: угол · Alt ломает направляющие · Shift 45° · Enter завершает',
+    },
+    curvature: {
+      start:
+        'Кривизна: расставляйте точки, контур плавно пройдёт через них · нажмите на выделенный контур для редактирования',
+      drawing:
+        'Кривизна: клик — следующая точка · Alt + клик / двойной клик: угол ↔ сглаженная · первая точка замыкает · Backspace удаляет · Enter завершает',
+      editing:
+        'Кривизна: перетащите точку · клик по контуру добавит точку · Alt + клик / двойной клик: угол ↔ сглаженная · Backspace удаляет · Esc завершает',
+    },
+    failed: 'Не удалось нарисовать контур.',
+    escEnds: 'Esc завершает',
+  },
 });

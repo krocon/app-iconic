@@ -1,4 +1,8 @@
-import { translatable } from '../../core/i18n/i18n';
+import { translatable, Translation } from '../../core/i18n/i18n';
+import { SKETCH_ES } from './sketch-texts.es';
+import { SKETCH_FR } from './sketch-texts.fr';
+import { SKETCH_PL } from './sketch-texts.pl';
+import { SKETCH_RU } from './sketch-texts.ru';
 
 /**
  * Texts of the sketch tools (prompt 019): status hints per step, the dimension fields, notices.
@@ -159,6 +163,8 @@ const EN = {
   noSolution: 'No circle touches these.',
 } as const;
 
+export type SketchTranslation = Translation<typeof EN>;
+
 export const SKETCH_TEXTS = translatable('sketch', EN, {
   de: {
     fields: {
@@ -314,4 +320,8 @@ export const SKETCH_TEXTS = translatable('sketch', EN, {
     noTarget: 'An dieser Stelle ist keine Kante, kein Kreis und kein Linienende.',
     noSolution: 'Kein Kreis berührt diese.',
   },
+  fr: SKETCH_FR,
+  es: SKETCH_ES,
+  pl: SKETCH_PL,
+  ru: SKETCH_RU,
 });

@@ -1,3 +1,5 @@
+> **[English](README.md)** · [Deutsch](README-de.md) · [Français](README-fr.md) · [Español](README-es.md) · [Polski](README-pl.md) · [Русский](README-ru.md)
+
 # AppIconic
 
 <img src="public/icon.svg" width="96" alt="AppIconic icon" align="right" />
@@ -28,7 +30,7 @@ icon (fill, shadow, translucency, platforms, appearances); clip paths, freehand,
 “Edit SVG…” with a code editor; trace a picture (file, clipboard, PNG layer) into SVG shapes – rectangles, circles
 and gradients where it has them – over a template on the canvas; export to PNG (resvg) and SVG.
 
-The UI speaks English and German (switchable at runtime), light and dark. Settings (⌘, / Ctrl+,) are kept in
+The UI speaks 6 languages – German (`de`), English (`en`), French (`fr`), Spanish (`es`), Polish (`pl`) and Russian (`ru`), plus automatic `system` language detection with English fallback (switchable at runtime) – in light and dark appearances. Settings (⌘, / Ctrl+,) are kept in
 `settings.json`, your own shortcuts in `keymap.json` – both in the app's config folder.
 
 **AI control (MCP):** an assistant such as Claude Code or Claude Desktop can drive a running AppIconic – create and
@@ -50,10 +52,10 @@ pnpm check          # format, lint, tests, build, cargo fmt/clippy/test
 pnpm tauri build    # release bundle
 ```
 
-Architecture and decisions: [docs/architecture.md](docs/architecture.md). Rules for contributors (and Claude):
-[CLAUDE.md](CLAUDE.md).
+Architecture and decisions: [docs/architecture.md](docs/architecture.md). Release and distribution:
+[docs/release.md](docs/release.md). Rules for contributors (and Claude): [CLAUDE.md](CLAUDE.md).
 
 ## License
 
-MIT © 2026 Marc Kronberg. Third-party works (the Lucide icons of the symbol picker, ISC/MIT):
+[MIT](LICENSE) © 2026 Marc Kronberg. Third-party works (including the Lucide, Tabler and Phosphor icons of the symbol picker, ISC/MIT):
 [THIRD-PARTY-NOTICES.txt](THIRD-PARTY-NOTICES.txt).

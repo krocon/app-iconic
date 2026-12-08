@@ -1,4 +1,8 @@
-import { translatable } from '../../core/i18n/i18n';
+import { translatable, Translation } from '../../core/i18n/i18n';
+import { TOOLS_ES } from './tools-texts.es';
+import { TOOLS_FR } from './tools-texts.fr';
+import { TOOLS_PL } from './tools-texts.pl';
+import { TOOLS_RU } from './tools-texts.ru';
 
 /**
  * Texts of the tools (prompt 013): freehand, text to path, symbols. English is the source,
@@ -84,6 +88,8 @@ const EN = {
   },
 } as const;
 
+export type ToolsTranslation = Translation<typeof EN>;
+
 export const TOOLS_TEXTS = translatable('tools', EN, {
   de: {
     freehand: {
@@ -163,4 +169,8 @@ export const TOOLS_TEXTS = translatable('tools', EN, {
       setOf: (set: string) => `Satz: ${set}`,
     },
   },
+  fr: TOOLS_FR,
+  es: TOOLS_ES,
+  pl: TOOLS_PL,
+  ru: TOOLS_RU,
 });

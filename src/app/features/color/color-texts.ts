@@ -1,4 +1,4 @@
-import { translatable } from '../../core/i18n/i18n';
+import { plural, translatable } from '../../core/i18n/i18n';
 
 /** Texts of the colour workflow (prompt 074). English is the source, German beside it. */
 const EN = {
@@ -30,5 +30,64 @@ export const COLOR_TEXTS = translatable('color', EN, {
     eyedropperHint: 'Eine Farbe anklicken: sie wird die Füllung der Auswahl (Umschalt: Kontur)',
     eyedropperNothing: 'Zuerst die Elemente auswählen, die die Farbe bekommen.',
     eyedropperMiss: 'Unter dem Zeiger ist keine Farbe.',
+  },
+  fr: {
+    document: 'Document',
+    recent: 'Récentes',
+    palette: 'Palette',
+    section: 'Couleurs du document',
+    sectionHint:
+      'Choisissez une couleur, puis la nouvelle – elle est remplacée dans toute l’icône.',
+    replaceWith: 'Remplacer par',
+    replace: 'Remplacer',
+    replaceNothing: 'Aucun élément n’utilise cette couleur.',
+    uses: (n: number) => (n === 1 ? 'utilisée 1 fois' : `utilisée ${n} fois`),
+    eyedropperHint:
+      'Cliquez sur une couleur : elle devient le remplissage de la sélection (Maj : contour)',
+    eyedropperNothing: 'Sélectionnez d’abord les éléments à colorer.',
+    eyedropperMiss: 'Aucune couleur sous le pointeur.',
+  },
+  es: {
+    document: 'Documento',
+    recent: 'Recientes',
+    palette: 'Paleta',
+    section: 'Colores del documento',
+    sectionHint: 'Elige un color y luego el nuevo – se reemplaza en todo el icono.',
+    replaceWith: 'Reemplazar por',
+    replace: 'Reemplazar',
+    replaceNothing: 'Ningún elemento tiene este color.',
+    uses: (n: number) => (n === 1 ? 'usado 1 vez' : `usado ${n} veces`),
+    eyedropperHint: 'Haz clic en un color: se aplica al relleno de la selección (Mayús: trazo)',
+    eyedropperNothing: 'Selecciona primero los elementos que quieres colorear.',
+    eyedropperMiss: 'No hay ningún color bajo el puntero.',
+  },
+  pl: {
+    document: 'Dokument',
+    recent: 'Ostatnie',
+    palette: 'Paleta',
+    section: 'Kolory dokumentu',
+    sectionHint: 'Wybierz kolor, a potem nowy – zostanie zastąpiony w całej ikonie.',
+    replaceWith: 'Zastąp kolorem',
+    replace: 'Zastąp',
+    replaceNothing: 'Żaden element nie ma tego koloru.',
+    uses: (n: number) => (n === 1 ? 'użyty 1 raz' : `użyty ${n} razy`),
+    eyedropperHint: 'Kliknij kolor: stanie się wypełnieniem zaznaczenia (Shift: obrys)',
+    eyedropperNothing: 'Najpierw zaznacz elementy do pokolorowania.',
+    eyedropperMiss: 'Brak koloru pod wskaźnikiem.',
+  },
+  ru: {
+    document: 'Документ',
+    recent: 'Недавние',
+    palette: 'Палитра',
+    section: 'Цвета документа',
+    sectionHint: 'Выберите цвет, затем новый – он будет заменён во всём значке.',
+    replaceWith: 'Заменить на',
+    replace: 'Заменить',
+    replaceNothing: 'Ни один элемент не использует этот цвет.',
+    uses: (n: number) =>
+      plural(n, 'ru') === 'few' ? `использован ${n} раза` : `использован ${n} раз`,
+    eyedropperHint: 'Нажмите на цвет: он станет заливкой выделения (Shift: обводка)',
+    eyedropperNothing: 'Сначала выделите элементы, которые нужно окрасить.',
+    eyedropperMiss: 'Под указателем нет цвета.',
   },
 });

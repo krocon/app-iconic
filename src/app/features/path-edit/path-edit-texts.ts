@@ -29,4 +29,56 @@ export const PATH_EDIT_TEXTS = translatable('pathEdit', EN, {
     noPath: 'Zuerst einen Pfad oder eine Form auswählen.',
     escEnds: 'Esc beendet',
   },
+  fr: {
+    hints: {
+      addAnchor: 'Ajout de point d’ancrage : cliquez sur un tracé sélectionné',
+      deleteAnchor: 'Suppression de point d’ancrage : cliquez sur un point d’un tracé sélectionné',
+      anchorPoint:
+        'Point d’ancrage : cliquez sur un point lisse → sommet (sommet → lisse), faites glisser un point → nouvelles poignées',
+      scissors: 'Ciseaux : cliquez sur un tracé sélectionné pour le couper à cet endroit',
+      smooth: 'Lissage : faites glisser sur un tracé sélectionné pour lisser ses points',
+      eraser: 'Gomme à tracé : faites glisser sur un tracé sélectionné pour effacer cette partie',
+    },
+    noPath: 'Sélectionnez d’abord un tracé ou une forme.',
+    escEnds: 'Échap termine',
+  },
+  es: {
+    hints: {
+      addAnchor: 'Añadir punto de ancla: haga clic en un trazado seleccionado',
+      deleteAnchor: 'Eliminar punto de ancla: haga clic en un punto de un trazado seleccionado',
+      anchorPoint:
+        'Punto de ancla: clic en un punto suave → vértice (vértice → suave), arrastre un punto → nuevos manejadores',
+      scissors: 'Tijeras: haga clic en un trazado seleccionado para cortarlo ahí',
+      smooth: 'Suavizar: arrastre sobre un trazado seleccionado para suavizar sus puntos',
+      eraser: 'Borrador de trazados: arrastre sobre un trazado seleccionado para borrar esa parte',
+    },
+    noPath: 'Seleccione primero un trazado o una forma.',
+    escEnds: 'Esc finaliza',
+  },
+  pl: {
+    hints: {
+      addAnchor: 'Dodaj punkt zakotwiczenia: kliknij zaznaczoną ścieżkę',
+      deleteAnchor: 'Usuń punkt zakotwiczenia: kliknij punkt na zaznaczonej ścieżce',
+      anchorPoint:
+        'Punkt zakotwiczenia: kliknij punkt gładki → narożny (narożny → gładki), przeciągnij punkt → nowe uchwyty',
+      scissors: 'Nożyczki: kliknij zaznaczoną ścieżkę, aby przeciąć ją w tym miejscu',
+      smooth: 'Wygładzanie: przeciągnij po zaznaczonej ścieżce, aby wygładzić jej punkty',
+      eraser: 'Gumka ścieżki: przeciągnij po zaznaczonej ścieżce, aby wymazać ten fragment',
+    },
+    noPath: 'Najpierw zaznacz ścieżkę lub kształt.',
+    escEnds: 'Esc kończy',
+  },
+  ru: {
+    hints: {
+      addAnchor: 'Добавить опорную точку: нажмите на выделенный контур',
+      deleteAnchor: 'Удалить опорную точку: нажмите на точку выделенного контура',
+      anchorPoint:
+        'Опорная точка: нажмите на сглаженную точку → угол (угол → сглаженная), перетащите точку → новые направляющие',
+      scissors: 'Ножницы: нажмите на выделенный контур, чтобы разрезать его в этом месте',
+      smooth: 'Сглаживание: проведите по выделенному контуру, чтобы сгладить его точки',
+      eraser: 'Ластик контура: проведите по выделенному контуру, чтобы стереть этот участок',
+    },
+    noPath: 'Сначала выберите контур или фигуру.',
+    escEnds: 'Esc завершает',
+  },
 });

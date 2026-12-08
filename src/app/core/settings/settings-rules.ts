@@ -141,7 +141,7 @@ export function sanitizeSettings(s: Settings): Settings {
   return {
     schemaVersion: SCHEMA_VERSION,
     theme: oneOf(s.theme, CHOICES, d.theme),
-    language: oneOf(s.language, ['system', 'en', 'de'], d.language),
+    language: oneOf(s.language, ['system', 'de', 'en', 'fr', 'es', 'pl', 'ru'], d.language),
     startup: oneOf(s.startup, ['startScreen', 'emptyDocument'], d.startup),
     panels: {
       commands: panel(s.panels.commands),

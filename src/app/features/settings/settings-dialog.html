@@ -48,8 +48,12 @@
               data-testid="settings-language"
               (change)="set('language', value($event))"
             >
-              @for (o of ['system', 'en', 'de']; track o) {
-                <option [value]="o" [selected]="v.language === o">
+              @for (o of ['system', 'de', 'en', 'fr', 'es', 'pl', 'ru']; track o) {
+                <option
+                  [value]="o"
+                  [selected]="v.language === o"
+                  [attr.lang]="o === 'system' ? null : o"
+                >
                   {{ $any(t.languages)[o] }}
                 </option>
               }
